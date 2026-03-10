@@ -1,0 +1,79 @@
+#!/usr/bin/env bash
+# SessionStart hook — reads STATUS.md and prints project context
+
+set -euo pipefail
+
+PROJECT_DIR="${PWD}"
+PROJECT_NAME="$(basename "$PROJECT_DIR")"
+
+# Detect default branch dynamically
+detect_default_branch() {
+    git symbolic-ref refs/remotes/origin/HEAD 2>/dev/null | sed 's|.*/||' && return
+    for branch in main master; do
+        if git show-ref --verify --quiet "refs/heads/$branch" 2>/dev/null; then
+            echo "$branch"
+            return
+        fi
+    done
+    echo "master"
+}
+
+STATUS=""
+BRANCH=""
+HANDOFF=""
+DEFAULT_BRANCH=""
+
+if git rev-parse --git-dir &>/dev/null; then
+    BRANCH="$(git rev-parse --abbrev-ref HEAD 2>/dev/null || echo 'unknown')"
+    DEFAULT_BRANCH="$(detect_default_branch)"
+
+    # Try reading STATUS.md from default branch first, fallback to HEAD
+    STATUS="$(git show "${DEFAULT_BRANCH}:docs/STATUS.md" 2>/dev/null || git show HEAD:docs/STATUS.md 2>/dev/null || echo '')"
+
+    if [ -n "$STATUS" ]; then
+        HANDOFF="$(echo "$STATUS" | grep -A1 '## Handoff Note' 2>/dev/null | tail -1 || echo '')"
+    fi
+fi
+
+# Build context as plain text lines
+LINES=()
+LINES+=("SessionStart hook success: Success")
+
+if [ -n "$STATUS" ]; then
+    PHASE="$(echo "$STATUS" | grep -i 'Current Phase' | head -1 || echo '')"
+    if [ -n "$PHASE" ]; then
+        LINES+=("Project: ${PROJECT_NAME} | ${PHASE}")
+    fi
+    if [ -n "$HANDOFF" ] && [ "$HANDOFF" != "## Handoff Note" ]; then
+        LINES+=("Last handoff: ${HANDOFF}")
+    fi
+    if [ -n "$BRANCH" ] && [ "$BRANCH" != "$DEFAULT_BRANCH" ]; then
+        LINES+=("Branch: ${BRANCH}")
+    fi
+fi
+
+# Join lines with actual newlines, then escape for JSON
+CONTEXT="$(printf '%s\n' "${LINES[@]}")"
+
+escape_for_json() {
+    local s="$1"
+    s="${s//\\/\\\\}"
+    s="${s//\"/\\\"}"
+    s="${s//$'\n'/\\n}"
+    s="${s//$'\r'/\\r}"
+    s="${s//$'\t'/\\t}"
+    printf '%s' "$s"
+}
+
+CONTEXT_ESCAPED="$(escape_for_json "$CONTEXT")"
+
+cat <<EOF
+{
+  "hookSpecificOutput": {
+    "hookEventName": "SessionStart",
+    "additionalContext": "${CONTEXT_ESCAPED}"
+  }
+}
+EOF
+
+exit 0
