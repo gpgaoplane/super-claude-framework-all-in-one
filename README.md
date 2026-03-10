@@ -10,7 +10,7 @@ SCF is a Claude Code plugin that gives any project a complete workflow system: s
 ## Installation
 
 ```
-/plugin marketplace add YOUR_GITHUB_USERNAME/super-claude-framework-all-in-one
+/plugin marketplace add gpgaoplane/super-claude-framework-all-in-one
 /plugin install scf@scf-marketplace
 ```
 
