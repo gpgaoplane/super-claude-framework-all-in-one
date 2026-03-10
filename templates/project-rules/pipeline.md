@@ -1,10 +1,10 @@
 # Pipeline & Data Handling Rules
 
-## News Ingestion
+## Data Ingestion
 <!-- Define ingestion rules as sources are added. Examples:
-- All feed sources must be defined in a configuration file, not hardcoded.
-- Each source must have: URL, format (RSS/API/scrape), refresh interval, priority.
-- Raw feed data must be normalized to a common article schema before storage.
+- All data sources must be defined in a configuration file, not hardcoded.
+- Each source must have: URL, format (JSON/CSV/XML/API), refresh interval, priority.
+- Raw data must be normalized to a common schema before storage.
 - Failed fetches should retry with exponential backoff, max 3 attempts.
 -->
 

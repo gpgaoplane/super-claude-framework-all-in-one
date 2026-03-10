@@ -23,7 +23,8 @@ if %ERRORLEVEL% equ 0 (
     bash -l -c "cd \"$(cygpath -u \"%HOOK_DIR%\" 2>/dev/null || echo \"%HOOK_DIR%\")\" && \"./%~1\""
     exit /b %ERRORLEVEL%
 )
-exit /b 0
+echo run-hook.cmd: no bash interpreter found. Install Git for Windows. >&2
+exit /b 1
 CMDBLOCK
 
 # Unix: run the named script directly

@@ -19,12 +19,12 @@ Check if `~/.claude/CLAUDE.md` exists.
 Ask which project rule sets to install:
 ```
 Available rule sets for .claude/rules/:
-  [1] behaviors.md — verification, minimal changes, atomic commits
-  [2] memory.md — write routing, prune rules, promotion triggers
-  [3] architecture.md — module boundaries, import rules
-  [4] coding-standards.md — naming, error handling, code organization
-  [5] testing.md — what to test, mocking approach, coverage
-  [6] pipeline.md — data handling, ingestion, ranking rules
+  [1] architecture.md — module boundaries, import rules
+  [2] coding-standards.md — naming, error handling, code organization
+  [3] testing.md — what to test, mocking approach, coverage
+  [4] pipeline.md — data handling, ingestion, ranking rules
+
+Note: behaviors.md and memory.md are global rules (installed in ~/.claude/rules/, not per-project).
 
 Install? (all / 1,2,3 / skip): [default: all]
 ```

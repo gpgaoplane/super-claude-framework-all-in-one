@@ -34,7 +34,11 @@ Check these exist in the current project directory:
 - `docs/STATUS.md`
 
 ### 5. Hook Registration
-Read `~/.claude/settings.json`. Verify `hooks.SessionStart` entry exists and points to a valid file.
+Check if SCF's SessionStart hook is active. Two possible locations:
+- Plugin-managed: verify `hooks/hooks.json` in the plugin directory contains a `SessionStart` entry
+- Manual: check `~/.claude/settings.json` for a `hooks.SessionStart` entry pointing to the session-start script
+
+If neither is present, warn: "SessionStart hook not configured. Context will not appear on session start."
 
 ### 6. STATUS.md Freshness
 If `docs/STATUS.md` exists, read the "Last Updated" field.

@@ -56,6 +56,8 @@ fi
 CONTEXT="$(printf '%s\n' "${LINES[@]}")"
 
 escape_for_json() {
+    # Pure bash parameter expansion — no external commands (sed/awk not required).
+    # Requires bash 4+; Git Bash on Windows ships with bash 4.4+.
     local s="$1"
     s="${s//\\/\\\\}"
     s="${s//\"/\\\"}"
