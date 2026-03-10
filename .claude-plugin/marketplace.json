@@ -1,0 +1,19 @@
+{
+  "name": "scf-marketplace",
+  "description": "Marketplace for Super Claude Framework",
+  "owner": {
+    "name": "YOUR_GITHUB_USERNAME",
+    "email": ""
+  },
+  "plugins": [
+    {
+      "name": "scf",
+      "description": "Super Claude Framework: complete workflow system for Claude Code",
+      "version": "1.0.0",
+      "source": "./",
+      "author": {
+        "name": "YOUR_GITHUB_USERNAME"
+      }
+    }
+  ]
+}

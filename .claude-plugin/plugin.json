@@ -1,0 +1,13 @@
+{
+  "name": "scf",
+  "description": "Super Claude Framework: agents, workflow commands, cross-session project tracking, and self-correction loop for any Claude Code project",
+  "version": "1.0.0",
+  "author": {
+    "name": "YOUR_GITHUB_USERNAME",
+    "email": ""
+  },
+  "homepage": "https://github.com/YOUR_GITHUB_USERNAME/super-claude-framework-all-in-one",
+  "repository": "https://github.com/YOUR_GITHUB_USERNAME/super-claude-framework-all-in-one",
+  "license": "MIT",
+  "keywords": ["workflow", "agents", "debugging", "best-practices", "project-tracking", "memory", "self-correction"]
+}
